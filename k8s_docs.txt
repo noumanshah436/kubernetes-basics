@@ -121,6 +121,9 @@ $ kubectl get pods
 NAME           READY   STATUS    RESTARTS   AGE
 my-nginx-pod   1/1     Running   0          18s
 
+To see all Pods with their labels:
+$ kubectl get pods --show-labels
+
 $ kubectl describe pod my-nginx-pod
 
 
@@ -175,6 +178,7 @@ NAME           READY   STATUS    RESTARTS      AGE
 my-nginx-pod   1/1     Running   1 (13m ago)   3d
 nginx          1/1     Running   1 (13m ago)   3d
 
+---
 
 $ kubectl get pods -o wide
 NAME           READY   STATUS    RESTARTS      AGE   IP           NODE       NOMINATED NODE   READINESS GATES
@@ -183,15 +187,27 @@ nginx          1/1     Running   1 (10m ago)   3d    10.244.0.6   minikube   <no
 
 -o wide: Displays additional details such as ( Node the pod is running on, Pod IP,  Container images,  Start time,  More internal fields useful for debugging or inspection)
 
+---
+
 $ kubectl delete pod nginx
 
+---
 
 $ kubectl create deployment my-nginx-deployment --image=nginx
 deployment.apps/my-nginx-deployment created
 
+---
+
+All the below commands are same:
+
+$ kubectl get deployments
 $ kubectl get deployment
+$ kubectl get deploy
+
 NAME                  READY   UP-TO-DATE   AVAILABLE   AGE
 my-nginx-deployment   1/1     1            1           12s
+
+---
 
 $ kubectl get pods
 NAME                                   READY   STATUS    RESTARTS   AGE
@@ -199,7 +215,36 @@ my-nginx-deployment-5bc449fb6d-grh9c   1/1     Running   0          62s
 
 This pod is automatically created by deployment command 
 
+---
 
 $ kubectl describe deployment my-nginx-deployment
 
 $ kubectl describe pod my-nginx-deployment-5bc449fb6d-grh9c
+
+---
+
+A Deployment manages ReplicaSets, and each ReplicaSet manages the Pods. The Deployment ensures the desired number of Pods are running by controlling the ReplicaSets.
+
+Easy way to remember:
+- Deployment → Manages ReplicaSets.
+- ReplicaSet → Manages Pods.
+- Pod → Runs containers.
+
+---
+
+$ kubectl scale deployment my-nginx-deployment --replicas=3 
+
+This tells Kubernetes to maintain 3 Pods instead of 1.
+
+$ kubectl get pods
+
+---
+
+$ kubectl get deployment -n onestop    
+NAME                              READY   UP-TO-DATE   AVAILABLE   AGE
+onestop-core                      1/1     1            1           61d
+onestop-face-swapper              1/1     1            1           61d
+onestop-video-generation          1/1     1            1           61d
+onestop-video-generation-worker   1/1     1            1           7d5h
+onestop-virtual-try-on            1/1     1            1           61d
+user@DESKTOP-KRMAU4O:/mnt/c/Users/User.DESKTOP-KRMAU4O$

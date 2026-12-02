@@ -75,7 +75,6 @@ Run the application workloads:
 ### I. **StatefulSet / DaemonSet / Job / CronJob**
 
 * Specialized controllers for managing specific workload types:
-
   * **StatefulSet**: Ordered deployment of stateful apps (e.g., databases).
   * **DaemonSet**: Runs a copy of a Pod on each node.
   * **Job/CronJob**: For one-off or scheduled tasks.
